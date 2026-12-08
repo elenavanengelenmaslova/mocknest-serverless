@@ -1,6 +1,6 @@
 plugins {
-    kotlin("jvm") version "2.4.21" apply false
-    kotlin("plugin.serialization") version "2.4.21" apply false
+    kotlin("jvm") version "2.5.0" apply false
+    kotlin("plugin.serialization") version "2.5.0" apply false
     id("com.gradleup.shadow") version "9.6.1" apply false
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
 }
@@ -85,19 +85,19 @@ subprojects {
         implementation("org.jetbrains.kotlin:kotlin-stdlib")
 
         // Logging
-        implementation("io.github.oshai:kotlin-logging-jvm:8.0.4")
+        implementation("io.github.oshai:kotlin-logging-jvm:8.0.7")
 
         runtimeOnly("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0-0.6.x-compat")
 
         // Testing
         testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
-        testImplementation("io.mockk:mockk:1.14.11")
+        testImplementation("io.mockk:mockk:1.14.13")
         testImplementation("org.jetbrains.kotlin:kotlin-test")
         testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
         testImplementation("uk.org.webcompere:system-stubs-jupiter:2.1.8")
 
         // Jackson 2.x BOM for consistent Jackson versions
-        implementation(platform("com.fasterxml.jackson:jackson-bom:2.22.4"))
+        implementation(platform("com.fasterxml.jackson:jackson-bom:2.23.0"))
 
         // OkHttp BOM — keeps okhttp, okhttp-coroutines and mockwebserver on one
         // version and lets Dependabot bump them together via a single BOM entry.
@@ -115,13 +115,13 @@ subprojects {
             implementation("org.mozilla:rhino:1.9.2")
 
             // Koog Framework for AI Agents
-            val koogVersion = "1.3.0"
+            val koogVersion = "1.4.0"
             implementation("ai.koog:koog-agents:$koogVersion")
             implementation("ai.koog:agents-test:$koogVersion")
 
             // Kotlin AWS SDK (versions from main)
-            val awsSdkKotlinVersion = "1.9.31"
-            val smithyKotlinVersion = "1.7.14"
+            val awsSdkKotlinVersion = "1.9.53"
+            val smithyKotlinVersion = "1.7.18"
             implementation("aws.sdk.kotlin:s3:$awsSdkKotlinVersion")
             implementation("aws.sdk.kotlin:lambda:$awsSdkKotlinVersion")
             implementation("aws.sdk.kotlin:apigateway:$awsSdkKotlinVersion")
@@ -142,7 +142,7 @@ subprojects {
             implementation("com.amazonaws:aws-lambda-java-events:3.16.1")
 
             // Kotlinx Serialization for JSON
-            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0")
+            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 
             // TestContainers (version from main)
             val testContainersVersion = "2.0.5"
@@ -152,7 +152,7 @@ subprojects {
             testImplementation("org.testcontainers:localstack:$testContainersExtensions")
 
             // Awaitility for async test assertions
-            testImplementation("org.awaitility:awaitility-kotlin:4.3.0")
+            testImplementation("org.awaitility:awaitility-kotlin:4.4.0")
 
             // Koin DI Framework
             val koinVersion = "4.2.2"
