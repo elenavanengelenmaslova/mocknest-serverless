@@ -39,6 +39,13 @@ updates:
     multi-ecosystem-group: "all-dependencies"
     patterns:
       - "*"
+    # CodeQL (Analyze java-kotlin) lags behind new Kotlin minors ("Kotlin version X is too recent").
+    # Only take Kotlin patch releases; bump minors by hand once CodeQL supports them.
+    ignore:
+      - dependency-name: "org.jetbrains.kotlin*"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-major"
     labels:
       - "dependencies"
       - "gradle"
