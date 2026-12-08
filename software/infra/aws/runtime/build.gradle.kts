@@ -20,7 +20,7 @@ dependencies {
     api("aws.sdk.kotlin:sqs")
     
     // HTTP client for AWS SDK
-    val smithyKotlinVersion = "1.7.14"
+    val smithyKotlinVersion = "1.7.18"
     api("aws.smithy.kotlin:http-client-engine-okhttp:${smithyKotlinVersion}")
     api("aws.smithy.kotlin:aws-signing-default:${smithyKotlinVersion}")
     // Version supplied by the okhttp-bom platform (root build.gradle.kts)
@@ -45,7 +45,7 @@ dependencies {
     // OkHttp MockWebServer for prototype test
     testImplementation("com.squareup.okhttp3:mockwebserver")
     // Awaitility for async test assertions
-    testImplementation("org.awaitility:awaitility-kotlin:4.3.0")
+    testImplementation("org.awaitility:awaitility-kotlin:4.4.0")
     // Coroutines test for virtual time in ChunkedResponseWriter tests
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test")
 }
